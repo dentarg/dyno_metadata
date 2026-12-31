@@ -3,58 +3,58 @@
 module DynoMetadata
   module_function
 
-  def app_id
-    fetch "HEROKU_APP_ID", "9daa2797-e49b-4624-932f-ec3f9688e3da"
+  def app_id(default: "9daa2797-e49b-4624-932f-ec3f9688e3da")
+    fetch "HEROKU_APP_ID", default
   end
 
-  def app_name
-    fetch "HEROKU_APP_NAME", "FLY_APP_NAME", "example-app"
+  def app_name(default: "example-app")
+    fetch "HEROKU_APP_NAME", "FLY_APP_NAME", default
   end
 
-  def dyno
-    fetch "DYNO", "web.1"
+  def dyno(default: "web.1")
+    fetch "DYNO", default
   end
 
-  def dyno_id
-    fetch "HEROKU_DYNO_ID", "FLY_ALLOC_ID", "1vac4117-c29f-4312-521e-ba4d8638c1ac"
+  def dyno_id(default: "1vac4117-c29f-4312-521e-ba4d8638c1ac")
+    fetch "HEROKU_DYNO_ID", "FLY_ALLOC_ID", default
   end
 
-  def fly_alloc_id
-    fetch "FLY_ALLOC_ID", "b996131a-5bae-215b-d0f1-2d75d1a8812b"
+  def fly_alloc_id(default: "b996131a-5bae-215b-d0f1-2d75d1a8812b")
+    fetch "FLY_ALLOC_ID", default
   end
 
-  def fly_region
-    fetch "FLY_REGION", "ams"
+  def fly_region(default: "ams")
+    fetch "FLY_REGION", default
   end
 
-  def fly_public_ip
-    fetch "FLY_PUBLIC_IP", "127.0.0.1"
+  def fly_public_ip(default: "127.0.0.1")
+    fetch "FLY_PUBLIC_IP", default
   end
 
-  def fly_vcpu_count
-    fetch "FLY_VCPU_COUNT", "99"
+  def fly_vcpu_count(default: "99")
+    fetch "FLY_VCPU_COUNT", default
   end
 
-  def fly_vm_memory_mb
-    fetch "FLY_VM_MEMORY_MB", "1337"
+  def fly_vm_memory_mb(default: "1337")
+    fetch "FLY_VM_MEMORY_MB", default
   end
 
-  def release_created_at
-    fetch "HEROKU_RELEASE_CREATED_AT", "RELEASE_CREATED_AT", "2015-04-02T18:00:42Z"
+  def release_created_at(default: "2015-04-02T18:00:42Z")
+    fetch "HEROKU_RELEASE_CREATED_AT", "RELEASE_CREATED_AT", default
   end
 
-  def release_version
-    fetch "HEROKU_RELEASE_VERSION", "RELEASE_VERSION", "v42"
+  def release_version(default: "v42")
+    fetch "HEROKU_RELEASE_VERSION", "RELEASE_VERSION", default
   end
 
-  def slug_commit
-    fetch "HEROKU_SLUG_COMMIT", "RELEASE_COMMIT", "2c3a0b24069af49b3de35b8e8c26765c1dba9ff0"
+  def slug_commit(default: "2c3a0b24069af49b3de35b8e8c26765c1dba9ff0")
+    fetch "HEROKU_SLUG_COMMIT", "RELEASE_COMMIT", default
   end
   singleton_class.send(:alias_method, :commit, :slug_commit)
   singleton_class.send(:alias_method, :release_commit, :slug_commit)
 
-  def slug_description
-    fetch "HEROKU_SLUG_DESCRIPTION", "Deploy 2c3a0b2"
+  def slug_description(default: "Deploy 2c3a0b2")
+    fetch "HEROKU_SLUG_DESCRIPTION", default
   end
 
   def short_commit(length = 7)
