@@ -140,6 +140,31 @@ RSpec.describe DynoMetadata do
     it { is_expected.to match(/\d+.\d+.\d+/) }
   end
 
+  describe "custom defaults" do
+    it "uses the supplied value only for this call" do
+      ClimateControl.modify(HEROKU_APP_NAME: nil, FLY_APP_NAME: nil) do
+        expect(described_class.app_name(default: "development")).to eq("development")
+        expect(described_class.app_name).to eq(defaults.fetch(:app_name))
+      end
+    end
+
+    it "prefers both primary and alternative environment values" do
+      ClimateControl.modify(HEROKU_APP_NAME: "primary", FLY_APP_NAME: "alternative") do
+        expect(described_class.app_name(default: "local")).to eq("primary")
+      end
+      ClimateControl.modify(HEROKU_APP_NAME: nil, FLY_APP_NAME: "alternative") do
+        expect(described_class.app_name(default: "local")).to eq("alternative")
+      end
+    end
+
+    it "allows an explicit nil through commit aliases" do
+      ClimateControl.modify(HEROKU_SLUG_COMMIT: nil, RELEASE_COMMIT: nil) do
+        expect(described_class.commit(default: nil)).to be_nil
+        expect(described_class.release_commit(default: nil)).to be_nil
+      end
+    end
+  end
+
   describe ".fetch" do
     it "is private" do
       expect { described_class.fetch("FOO", "BAR") }.to raise_error(/private/)

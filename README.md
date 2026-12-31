@@ -8,6 +8,14 @@ Installation
 
     gem install dyno_metadata
 
+Pass `default:` to a metadata reader to override the fallback for that call.
+Environment variables take precedence, including the Fly.io alternatives.
+
+```ruby
+DynoMetadata.app_name(default: "local-app")
+DynoMetadata.commit(default: nil)
+```
+
 Methods
 
 ```ruby
